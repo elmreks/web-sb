@@ -1,0 +1,624 @@
+/* ============================================
+   SPECIAL BAGELS — styles.css
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+
+/* --- Site Nav (shared) --- */
+.site-nav {
+  background: #1a1a1a;
+  padding: 0.7rem 2rem;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  color: #c8c0b0;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a.current {
+  color: #e8a020;
+}
+
+.site-nav .sep {
+  color: #444;
+  margin: 0 0.6rem;
+}
+
+/* ============================================
+   LANDING PAGE
+   ============================================ */
+
+body.landing-body {
+  background-color: #fdf5e8;
+  background-image: url('images/background.PNG');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.landing-hero {
+  position: relative;
+  min-height: 32vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+}
+
+.landing-hero::before {
+  display: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.site-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(4rem, 12vw, 9rem);
+  color: #1a1a1a;
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.5), 0 0 30px rgba(255,255,255,0.6);
+}
+
+.site-tagline {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: #888;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+}
+
+.characters-section {
+  padding: 3rem 2rem 5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.characters-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: nowrap;
+}
+
+.character-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.character-card a.img-link {
+  display: block;
+}
+
+.character-card img {
+  display: block;
+  width: 270px;
+  height: 270px;
+  object-fit: cover;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.character-card img:hover {
+  transform: scale(1.04) translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+}
+
+.character-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: #111;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  text-shadow: 0 0 12px rgba(255,255,255,0.9), 0 0 4px rgba(255,255,255,1);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.character-link:hover {
+  color: #000;
+  border-bottom-color: #000;
+}
+
+
+/* ============================================
+   SHARED ARTICLE BASE
+   ============================================ */
+
+.article-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+.article-header {
+  margin-bottom: 2.5rem;
+}
+
+
+/* ============================================
+   THE SHRINK
+   ============================================ */
+
+body.page-shrink {
+  background: #f6f6f4;
+  color: #222;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.82;
+}
+
+.page-shrink .site-nav { background: #2c3e50; }
+
+.page-shrink .article-header {
+  border-bottom: 1px solid #c8d4de;
+  padding-bottom: 1.5rem;
+}
+
+.page-shrink .article-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #1a2535;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.page-shrink .article-dek {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  color: #4a6fa5;
+  font-style: italic;
+}
+
+.page-shrink .article-body p {
+  margin-bottom: 1.4rem;
+  font-size: 1.05rem;
+}
+
+.page-shrink .pull-quote {
+  border-left: 3px solid #4a6fa5;
+  margin: 2rem 0;
+  padding: 1rem 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  color: #4a6fa5;
+  background: #edf2f8;
+  line-height: 1.6;
+}
+
+
+/* ============================================
+   THE POET
+   ============================================ */
+
+body.page-poem {
+  background: #fdf6ee;
+  color: #2a1f1a;
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.95;
+}
+
+.page-poem .site-nav { background: #3d2438; }
+
+.page-poem .article-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-poem .article-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #3d2438;
+  margin: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.page-poem .poem-ornament {
+  font-size: 1.6rem;
+  color: #8b4a6e;
+  letter-spacing: 0.2em;
+  margin: 0.3rem 0;
+}
+
+.page-poem .article-body {
+  max-width: 560px;
+}
+
+.page-poem .stanza {
+  margin-bottom: 1.8rem;
+  font-size: 1.05rem;
+}
+
+.page-poem .poem-divider {
+  text-align: center;
+  color: #b4806a;
+  letter-spacing: 0.5em;
+  margin: 2rem 0;
+  font-size: 0.85rem;
+}
+
+
+/* ============================================
+   THE MEL
+   ============================================ */
+
+body.page-mel {
+  background: #efe0ba;
+  color: #1a0e05;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;
+  line-height: 1.72;
+}
+
+.page-mel .site-nav {
+  background: #8b1a1a;
+}
+
+.page-mel .site-nav a { color: #f5e6c8; }
+.page-mel .site-nav a:hover,
+.page-mel .site-nav a.current { color: #ffd700; }
+.page-mel .site-nav .sep { color: #6a1010; }
+
+.page-mel .article-body {
+  max-width: 700px;
+  padding: 0 2rem 5rem;
+}
+
+.page-mel .article-header {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  border-bottom: 4px double #8b1a1a;
+  margin-bottom: 2.5rem;
+}
+
+.page-mel .article-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 7vw, 4.2rem);
+  color: #8b1a1a;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.12);
+  text-transform: uppercase;
+}
+
+.page-mel .article-dek {
+  font-size: 0.9rem;
+  color: #6a3a10;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+}
+
+.page-mel .article-body p {
+  margin-bottom: 1.3rem;
+  font-size: 1.05rem;
+}
+
+.page-mel .decree {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  color: #8b1a1a;
+  letter-spacing: 0.04em;
+  margin: 0.5rem 0;
+  line-height: 1.1;
+}
+
+.page-mel .decree-block {
+  border-left: 3px solid #8b1a1a;
+  padding: 0.5rem 1.2rem;
+  margin: 1rem 0 1.5rem;
+  color: #4a2205;
+  font-size: 1rem;
+}
+
+.page-mel .decree-block p {
+  margin-bottom: 0.3rem;
+}
+
+.page-mel .mel-exchange {
+  background: rgba(139, 26, 26, 0.07);
+  border: 1.5px solid #8b1a1a;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.page-mel .mel-divider {
+  text-align: center;
+  color: #8b1a1a;
+  font-size: 1.5rem;
+  letter-spacing: 0.4em;
+  margin: 1.5rem 0;
+}
+
+.page-mel .mel-closer {
+  font-family: 'Bangers', cursive;
+  font-size: 1.2rem;
+  color: #8b1a1a;
+  letter-spacing: 0.04em;
+  margin-top: 2rem;
+}
+
+
+/* ============================================
+   THE BILL
+   ============================================ */
+
+body.page-burr {
+  background: #141414;
+  color: #ddd4c4;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.78;
+}
+
+.page-burr .site-nav {
+  background: #0a0a0a;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.page-burr .site-nav a { color: #999; }
+.page-burr .site-nav a:hover,
+.page-burr .site-nav a.current { color: #c0392b; }
+.page-burr .site-nav .sep { color: #2a2a2a; }
+
+.page-burr .spotlight-wrap {
+  background: radial-gradient(ellipse at 50% 0%, rgba(210, 160, 80, 0.13) 0%, transparent 60%);
+  padding: 3rem 2rem 0;
+}
+
+.page-burr .article-title {
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-burr .article-body {
+  max-width: 620px;
+  padding: 2rem 2rem 5rem;
+}
+
+.page-burr .article-body p {
+  margin-bottom: 1.3rem;
+  font-size: 1.05rem;
+  color: #cec6b6;
+}
+
+.page-burr .question-block {
+  border-left: 2px solid #c0392b;
+  padding: 0.4rem 1.2rem;
+  margin: 0.8rem 0 1.5rem;
+  color: #aaa;
+}
+
+.page-burr .question-block p {
+  color: #aaa;
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+}
+
+.page-burr .work-list {
+  border-left: 2px solid #444;
+  padding: 0.4rem 1.2rem;
+  margin: 0.5rem 0 1.3rem;
+  color: #bbb;
+}
+
+.page-burr .work-list p {
+  color: #bbb;
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+}
+
+.page-burr .punchline {
+  color: #c0392b;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.page-burr .burr-closer {
+  font-size: 1rem;
+  color: #999;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+
+/* ============================================
+   LANDING — ORIGIN ENTRY
+   ============================================ */
+
+.origin-section {
+  text-align: center;
+  padding: 1.5rem 2rem 3.5rem;
+}
+
+.origin-inner {
+  display: inline-block;
+  max-width: 420px;
+  background: rgba(253, 245, 232, 0.92);
+  border-radius: 4px;
+  padding: 1.25rem 2rem 1.5rem;
+}
+
+.origin-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 0.5rem;
+}
+
+.origin-teaser {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: #111;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.origin-link {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111;
+  border-bottom: 2px solid #111;
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.origin-link:hover {
+  color: #000;
+  border-bottom-color: #000;
+}
+
+
+/* ============================================
+   ORIGIN PAGE
+   ============================================ */
+
+body.page-origin {
+  background: #f5f0e8;
+  color: #2a2218;
+  font-family: 'Special Elite', Georgia, serif;
+  line-height: 1.95;
+}
+
+.page-origin .site-nav {
+  background: #2a2218;
+}
+
+.page-origin .site-nav a { color: #b8ae9e; }
+.page-origin .site-nav a:hover,
+.page-origin .site-nav a.current { color: #e8d8b0; }
+.page-origin .site-nav .sep { color: #4a4035; }
+
+.page-origin .origin-wrap {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+}
+
+.page-origin .origin-eyebrow {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #9a8e7a;
+  margin-bottom: 0.75rem;
+}
+
+.page-origin .origin-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: #1a140a;
+  line-height: 1.2;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #c8bea8;
+}
+
+.page-origin .origin-body p {
+  margin-bottom: 1.8rem;
+  font-size: 1.06rem;
+}
+
+.page-origin .origin-body p + p {
+  text-indent: 0;
+}
+
+.page-origin .origin-section-head {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #1a140a;
+  margin: 2.5rem 0 1rem;
+}
+
+.page-origin .origin-list-item {
+  border-left: 2px solid #c8bea8;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #3a3025;
+}
+
+.page-origin .origin-blockquote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #5a4e3a;
+  border-left: 3px solid #c8bea8;
+  padding: 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+  background: rgba(0,0,0,0.03);
+}
+
+.page-origin .origin-closer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #c8bea8;
+  font-style: italic;
+  color: #6a5e4a;
+  font-size: 0.95rem;
+}
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 700px) {
+  body.landing-body { background-attachment: scroll; }
+  .site-nav { font-size: 0.72rem; letter-spacing: 0.03em; padding: 0.6rem 0.75rem; }
+  .site-nav .sep { margin: 0 0.3rem; }
+  .characters-grid { gap: 0.75rem; flex-wrap: wrap; }
+  .character-card { flex: 1 1 130px; max-width: 160px; }
+  .character-card img { width: 140px; height: 140px; }
+  .character-link { font-size: 1rem; }
+  .article-body { padding: 2rem 1.25rem 3.5rem; }
+  .page-mel .article-header { padding: 2rem 1.25rem 1.5rem; }
+  .page-mel .article-body { padding: 0 1.25rem 3.5rem; }
+  .page-burr .spotlight-wrap { padding: 2rem 1.25rem 0; }
+}
